@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="app-version" content="2026-11-27.2">
+<meta name="app-version" content="2026-11-30.1">
 <title>Training log</title>
 <style>
   :root {
@@ -381,7 +381,7 @@ function decSessions() {
       { n: 'Goblet squat', s: 3, r: 15, rpe: '8', note: 'Heels on plates, slow down.' },
       { n: 'Sumo deadlift', s: 3, r: 10, rpe: '8', note: 'Wide stance, toes out, push the floor apart. Hips close to the bar, lock out with the glutes.' },
       { n: 'Kettlebell swing', s: 4, r: 15, note: 'Hip snap, not a squat. Squeeze glutes hard at the top.' },
-      { n: 'Cable kickback', s: 2, r: '12/leg', rpe: '9' },
+      { n: 'Cable kickback', s: 2, r: '15/leg + myo', rpe: '9', note: 'Myo-reps: 15–20 reps to RPE 9, then 3–5 breaths and mini-sets of 4–5 with the same weight until you can\'t match the first one. Log the reps as one set: 15+5+4+4.' },
       { n: 'DB calf raise', s: 3, r: 15, note: 'One leg at a time, on a plate.' },
       { n: 'DB step-up', s: 3, r: '10/leg', rpe: '8', note: 'Knee-height box, drive through the heel, slow down.' },
     ]});
@@ -417,7 +417,7 @@ function sizeSessions() {
       t ? { n: 'Bench press', s: 3, r: 5, pct: 0.65, of: 'bench', note: 'Light, paused. Test is Thursday.' }
         : { n: 'Bench press', s: bp[w][0], r: bp[w][1], pct: bp[w][2], of: 'bench', note: paused },
       { n: 'Hip thrust', s: t ? 2 : 4, r: '10–12', rpe: t ? '7' : '9', note: 'Your heavy glute day. Pause 1 s at the top.' },
-      { n: 'Cable kickback', s: t ? 2 : 3, r: '12/leg', rpe: '9', note: 'Last set as a drop set (+ drop).' },
+      { n: 'Cable kickback', s: t ? 1 : 2, r: '15/leg + myo', rpe: '9', note: 'Myo-reps: 15–20 reps to RPE 9, then 3–5 breaths and mini-sets of 4–5 with the same weight until you can\'t match the first one. Log the reps as one set: 15+5+4+4.' },
       { n: 'Single-arm cable pulldown', s: 3, r: '10/arm', rpe: '8', note: 'Half-kneeling, elbow down to your ribs.' },
       { n: 'Cable triceps pushdown', s: 3, r: 12, rpe: '9', note: 'Lockout strength for the bench.' },
     ]});
@@ -486,7 +486,7 @@ function rsrSessions() {
     out.push({ week: n, title: 'Bench + glutes', ex: [
       { n: 'Bench press', s: bpH[w][0], r: bpH[w][1], pct: bpH[w][2], of: 'bench', note: 'Paused 1 s on the chest every rep (meet rules).' },
       { n: 'Hip thrust', s: late ? 3 : 4, r: 8, rpe: '8', note: 'Heavy. Pause 1 s at the top.' },
-      { n: 'Cable kickback', s: 2, r: '12/leg', rpe: '9', note: 'Last set as a drop set (+ drop).' },
+      { n: 'Cable kickback', s: 2, r: '15/leg + myo', rpe: '9', note: 'Myo-reps: 15–20 reps to RPE 9, then 3–5 breaths and mini-sets of 4–5 with the same weight until you can\'t match the first one. Log the reps as one set: 15+5+4+4.' },
       { n: 'Seated cable row', s: 3, r: 10, rpe: '8' },
     ]});
     out.push({ week: n, title: 'C&J + squat', ex: [
