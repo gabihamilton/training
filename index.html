@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="app-version" content="2026-11-30.1">
+<meta name="app-version" content="2026-12-01.1">
 <title>Training log</title>
 <style>
   :root {
@@ -56,6 +56,8 @@
   .ex-list .presc { color: var(--ink-soft); text-align: right; white-space: nowrap; }
   .exercise { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
   .exercise.complete { border-color: var(--done-line); background: var(--done-bg); }
+  .ex-move { display: flex; gap: 2px; margin-right: auto; }
+  .ex-move .link-btn { font-size: 17px; padding: 0 7px; }
   .ex-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 6px; }
   .ex-name { font-weight: 600; font-size: 15px; }
   .ex-target { font-size: 12px; color: var(--ink-soft); text-align: right; }
@@ -871,7 +873,7 @@ function renderDraft() {
   d.exercises.forEach((e, i) => {
     const complete = e.sets.length && e.sets.every(s => s.done);
     h += `<div class="exercise${complete ? ' complete' : ''}">
-      <div class="ex-head"><span class="ex-name">${esc(e.name)}</span><span class="ex-target">${esc(e.target || '')}${e.target ? '<br>' : ''}rest ${restLabel(e.rest || 90)}</span></div>
+      <div class="ex-head"><span class="ex-name">${esc(e.name)}</span><span class="ex-move">${i ? `<button class="link-btn" aria-label="Move up" onclick="moveEx(${i},-1)">↑</button>` : ''}${i < d.exercises.length - 1 ? `<button class="link-btn" aria-label="Move down" onclick="moveEx(${i},1)">↓</button>` : ''}</span><span class="ex-target">${esc(e.target || '')}${e.target ? '<br>' : ''}rest ${restLabel(e.rest || 90)}</span></div>
       ${e.note ? `<div class="ex-note">${esc(e.note)}</div>` : ''}
       ${e.hint ? `<div class="ex-hint">${esc(e.hint)}</div>` : ''}
       <div class="set-row"><span></span><span class="unit">${U()}</span><span class="unit">reps</span><span></span></div>
@@ -967,6 +969,11 @@ function addDrop(i) {
   const sets = state.draft.exercises[i].sets, l = sets[sets.length - 1];
   const w = l && l.w ? toKg(roundDisp(toDisp(l.w) * 0.75)) : null;
   sets.push({ w, r: '', done: false, drop: true }); save(); render();
+}
+// Reorder exercises mid-session (logged order = the order you actually did them).
+function moveEx(i, dir) {
+  const ex = state.draft.exercises, j = i + dir; if (j < 0 || j >= ex.length) return;
+  [ex[i], ex[j]] = [ex[j], ex[i]]; save(); render();
 }
 function rmSet(i) { state.draft.exercises[i].sets.pop(); save(); render(); }
 function addExercise() {
